@@ -10,8 +10,6 @@ app.config['SECRET_KEY'] = 'your_secret_key_here'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///sqlite3.db'
 
 db = SQLAlchemy(app)
-with app.app_context():
-    db.create_all()
 login_manager = LoginManager(app)
 login_manager.login_view = 'login'
 
@@ -24,6 +22,9 @@ class data(db.Model, UserMixin):
     username = db.Column(db.String, nullable=False)
     email = db.Column(db.String, nullable=False, unique=True)
     password = db.Column(db.String, nullable=False)
+
+with app.app_context():
+    db.create_all()
 
 class User_registerForm(FlaskForm):
     id = IntegerField('ID', validators=[DataRequired()])
